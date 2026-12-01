@@ -23,10 +23,11 @@
             align-items: center;
             background: #f4f1e7;
             font-family: Arial, sans-serif;
+            padding: 20px;
         }
 
         .login-container {
-            width: 90%;
+            width: 100%;
             max-width: 420px;
             padding: 35px;
             background: white;
@@ -60,6 +61,11 @@
             border: 1px solid #ddd;
             border-radius: 7px;
             font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #83a94b;
+            border-color: #174d35;
         }
 
         button {
@@ -98,6 +104,7 @@
             text-align: center;
             font-size: 14px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .back-link {
@@ -106,6 +113,10 @@
             margin-top: 20px;
             color: #174d35;
             text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
         }
 
         .tagline {
@@ -170,6 +181,7 @@
     </main>
 
     <script>
+        // Initialize Supabase
         const supabaseClient = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_ANON_KEY
@@ -177,9 +189,31 @@
 
         const loginForm = document.getElementById("loginForm");
         const loginButton = document.getElementById("loginButton");
+
         const forgotPasswordButton =
             document.getElementById("forgotPasswordButton");
-        const loginMessage = document.getElementById("loginMessage");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        // Display messages
+        function showMessage(message, color = "#174d35") {
+            loginMessage.style.color = color;
+            loginMessage.textContent = message;
+        }
+
+        // Determine correct password recovery URL
+        function getRecoveryRedirectUrl() {
+
+            if (
+                window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+            ) {
+                return "http://localhost:8000/reset-password.html";
+            }
+
+            return "https://emilioochieng.github.io/Farmsphere/reset-password.html";
+        }
 
         // Administrator sign-in
         loginForm.addEventListener("submit", async function(event) {
@@ -188,10 +222,14 @@
 
             loginButton.disabled = true;
             loginButton.textContent = "Signing in...";
-            loginMessage.textContent = "";
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
+            showMessage("");
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
 
             try {
 
@@ -205,9 +243,9 @@
                     throw error;
                 }
 
-                loginMessage.style.color = "#174d35";
-                loginMessage.textContent =
-                    "Login successful. Opening dashboard...";
+                showMessage(
+                    "Login successful. Opening dashboard..."
+                );
 
                 window.location.replace("admin.html");
 
@@ -215,9 +253,10 @@
 
                 console.error("FarmSphere login error:", error);
 
-                loginMessage.style.color = "#b42318";
-                loginMessage.textContent =
-                    error.message || "Unable to sign in.";
+                showMessage(
+                    error.message || "Unable to sign in.",
+                    "#b42318"
+                );
 
                 loginButton.disabled = false;
                 loginButton.textContent = "Sign In";
@@ -225,53 +264,69 @@
         });
 
         // Password recovery
-        forgotPasswordButton.addEventListener("click", async function() {
+        forgotPasswordButton.addEventListener(
+            "click",
+            async function() {
 
-            const email = document.getElementById("email").value.trim();
+                const email =
+                    document.getElementById("email").value.trim();
 
-            if (!email) {
-                loginMessage.style.color = "#b42318";
-                loginMessage.textContent =
-                    "Enter your administrator email first.";
-                return;
-            }
-
-            forgotPasswordButton.disabled = true;
-            forgotPasswordButton.textContent = "Sending recovery email...";
-
-            try {
-
-                const { error } =
-                    await supabaseClient.auth.resetPasswordForEmail(
-                        email,
-                        {
-                            redirectTo:
-                                "http://localhost:8000/reset-password.html"
-                        }
+                if (!email) {
+                    showMessage(
+                        "Enter your administrator email first.",
+                        "#b42318"
                     );
-
-                if (error) {
-                    throw error;
+                    return;
                 }
 
-                loginMessage.style.color = "#174d35";
-                loginMessage.textContent =
-                    "If the account is eligible, a recovery email will be sent. Check your inbox.";
+                forgotPasswordButton.disabled = true;
+                forgotPasswordButton.textContent =
+                    "Sending recovery email...";
 
-            } catch (error) {
+                showMessage("");
 
-                console.error("Password recovery error:", error);
+                try {
 
-                loginMessage.style.color = "#b42318";
-                loginMessage.textContent =
-                    error.message || "Unable to request password recovery.";
+                    const redirectUrl = getRecoveryRedirectUrl();
 
-            } finally {
+                    const { error } =
+                        await supabaseClient.auth.resetPasswordForEmail(
+                            email,
+                            {
+                                redirectTo: redirectUrl
+                            }
+                        );
 
-                forgotPasswordButton.disabled = false;
-                forgotPasswordButton.textContent = "Forgot Password?";
+                    if (error) {
+                        throw error;
+                    }
+
+                    showMessage(
+                        "If the account is eligible, a recovery email will be sent. Check your inbox."
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "FarmSphere password recovery error:",
+                        error
+                    );
+
+                    showMessage(
+                        error.message ||
+                        "Unable to request password recovery.",
+                        "#b42318"
+                    );
+
+                } finally {
+
+                    forgotPasswordButton.disabled = false;
+
+                    forgotPasswordButton.textContent =
+                        "Forgot Password?";
+                }
             }
-        });
+        );
 
     </script>
 

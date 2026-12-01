@@ -1,7 +1,15 @@
 
 // FarmSphere Administration Dashboard
-// Demonstration data only — not connected to real applications.
+// Access is restricted to authorized Supabase administrators.
 
+// Connect to Supabase
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// Demonstration records only.
+// These are fictional and are not real FarmSphere applications.
 const applications = [
     {
         name: "John Otieno",
@@ -35,8 +43,66 @@ const applications = [
     }
 ];
 
+// Display a security message
+function showSecurityMessage(message) {
+    const mainContent = document.querySelector(".main-content");
+
+    if (!mainContent) return;
+
+    const messageBox = document.createElement("p");
+    messageBox.textContent = message;
+    messageBox.style.padding = "20px";
+    messageBox.style.color = "#b42318";
+    messageBox.style.fontWeight = "bold";
+
+    mainContent.prepend(messageBox);
+}
+
+// Check whether the logged-in user is an authorized administrator
+async function verifyAdministrator() {
+
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError) {
+        throw sessionError;
+    }
+
+    const session = sessionData?.session;
+
+    // No active session: return to login page
+    if (!session) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    const user = session.user;
+
+    // Check the administrator access table
+    const { data: adminRecord, error: adminError } =
+        await supabaseClient
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+    if (adminError) {
+        throw adminError;
+    }
+
+    // Authenticated but not an authorized administrator
+    if (!adminRecord) {
+        await supabaseClient.auth.signOut();
+        window.location.replace("login.html");
+        return false;
+    }
+
+    return true;
+}
+
 // Update dashboard statistics
 function updateStatistics() {
+
     const farmers = applications.filter(
         app => app.category === "Farmer"
     ).length;
@@ -52,16 +118,19 @@ function updateStatistics() {
     document.getElementById("farmerCount").textContent = farmers;
     document.getElementById("investorCount").textContent = investors;
     document.getElementById("partnerCount").textContent = partners;
-    document.getElementById("totalCount").textContent = applications.length;
+    document.getElementById("totalCount").textContent =
+        applications.length;
 }
 
-// Display applications in the table
+// Display demonstration applications
 function displayApplications() {
+
     const table = document.getElementById("applicationTable");
 
     table.innerHTML = "";
 
     applications.forEach(application => {
+
         const row = document.createElement("tr");
 
         const nameCell = document.createElement("td");
@@ -98,20 +167,47 @@ function refreshDashboard() {
     console.log("FarmSphere dashboard refreshed.");
 }
 
-// Initialize dashboard after HTML has loaded
-document.addEventListener("DOMContentLoaded", function () {
+// Initialize dashboard only after administrator verification
+document.addEventListener("DOMContentLoaded", async function () {
 
-    // Display current year
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    try {
 
-    // Refresh button
-    document.getElementById("refreshButton").addEventListener(
-        "click",
-        refreshDashboard
-    );
+        const authorized = await verifyAdministrator();
 
-    // Load dashboard
-    refreshDashboard();
+        if (!authorized) return;
+
+        // Display current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Secure administrator logout
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    async function () {
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert("Logout failed. Please try again.");
+            return;
+        }
+
+        window.location.replace("login.html");
+    }
+);
+
+        // Load dashboard after successful authorization
+        refreshDashboard();
+
+        console.log("FarmSphere administrator access verified.");
+
+    } catch (error) {
+
+        console.error("FarmSphere security check failed:", error);
+
+        showSecurityMessage(
+            "Unable to verify administrator access. Please try again later."
+        );
+    }
 
 });

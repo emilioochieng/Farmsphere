@@ -4,140 +4,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>FarmSphere | Administration</title>
+
+    <meta name="description" content="FarmSphere administration dashboard for managing farmers, investors, partners and applications.">
+
+    <!-- Dashboard stylesheet -->
     <link rel="stylesheet" href="admin.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- FarmSphere Supabase configuration -->
+    <script src="supabase-config.js"></script>
 </head>
+
 <body>
 
-<div class="dashboard">
+    <div class="dashboard-container">
 
-    <aside class="sidebar">
-        <div class="brand">
-            <span class="brand-icon">🌱</span>
-            <div>
-                <h2>FarmSphere</h2>
-                <small>Administration</small>
-            </div>
-        </div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <nav>
-            <a href="#overview" class="active">▦ Dashboard</a>
-            <a href="#farmers">♧ Farmers</a>
-            <a href="#investors">◇ Investors</a>
-            <a href="#partners">♙ Partners</a>
-            <a href="#applications">▤ Applications</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <span>Administration Portal</span>
-            <small>Growing Agriculture. Connecting Opportunities.</small>
-            <a href="index.html">← Back to website</a>
-        </div>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1>Dashboard Overview</h1>
-                <p>Welcome to the FarmSphere administration portal.</p>
-            </div>
-            <div class="admin-profile">
-                <span>Administrator</span>
-                <div class="avatar">A</div>
-            </div>
-        </header>
-
-        <section id="overview" class="stats-grid">
-
-            <div class="stat-card">
-                <span>Total Farmers</span>
-                <h2 id="farmerCount">0</h2>
-                <small>Registered farmers</small>
+            <div class="sidebar-header">
+                <h2>Farm<span>Sphere</span></h2>
+                <p>Administration</p>
             </div>
 
-            <div class="stat-card">
-                <span>Investor Applications</span>
-                <h2 id="investorCount">0</h2>
-                <small>Investor submissions</small>
+            <nav class="sidebar-nav" aria-label="Administration navigation">
+
+                <a href="#dashboard" class="active">
+                    Dashboard
+                </a>
+
+                <a href="#farmers">
+                    Farmers
+                </a>
+
+                <a href="#investors">
+                    Investors
+                </a>
+
+                <a href="#partners">
+                    Partners
+                </a>
+
+                <a href="#applications">
+                    Applications
+                </a>
+
+                <a href="index.html">
+                    Back to Website
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Growing Agriculture.</p>
+                <p>Connecting Opportunities.</p>
             </div>
 
-            <div class="stat-card">
-                <span>Partnership Applications</span>
-                <h2 id="partnerCount">0</h2>
-                <small>Potential partners</small>
-            </div>
+        </aside>
 
-            <div class="stat-card">
-                <span>Total Applications</span>
-                <h2 id="totalCount">0</h2>
-                <small>All submissions</small>
-            </div>
 
-        </section>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-        <section class="content-section" id="applications">
-            <div class="section-heading">
+            <!-- DASHBOARD HEADER -->
+            <header class="dashboard-header">
+
                 <div>
-                    <h2>Recent Applications</h2>
-                    <p>Review incoming FarmSphere submissions.</p>
+                    <h1>Administration Dashboard</h1>
+                    <p>Welcome to the FarmSphere management portal.</p>
                 </div>
-                <button id="refreshButton">Refresh</button>
-            </div>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Applicant</th>
-                            <th>Category</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                <div class="header-actions">
 
-                    <tbody id="applicationTable">
-                        <tr>
-                            <td colspan="4">Loading applications...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+    <button id="refreshButton" type="button">
+        Refresh Dashboard
+    </button>
 
-        <section class="content-section" id="farmers">
-            <h2>Farmer Management</h2>
-            <p>Monitor farmer registration and participation.</p>
-            <div class="management-card">
-                Farmer registration records will appear here when connected to the secure application data source.
-            </div>
-        </section>
+    <button id="logoutButton" type="button">
+        Logout
+    </button>
 
-        <section class="content-section" id="investors">
-            <h2>Investor Management</h2>
-            <p>Monitor investment interest and applications.</p>
-            <div class="management-card">
-                Investor records will appear here when connected to the secure application data source.
-            </div>
-        </section>
-
-        <section class="content-section" id="partners">
-            <h2>Partnership Management</h2>
-            <p>Monitor prospective FarmSphere partners.</p>
-            <div class="management-card">
-                Partnership records will appear here when connected to the secure application data source.
-            </div>
-        </section>
-
-        <footer>
-            © <span id="year"></span> FarmSphere. Administration Portal.
-        </footer>
-
-    </main>
 </div>
 
-<script src="admin.js"></script>
+            </header>
+
+
+            <!-- DASHBOARD OVERVIEW -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Summary of FarmSphere registrations and applications.</p>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Total Farmers</h3>
+                        <p id="farmerCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Investors</h3>
+                        <p id="investorCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Partners</h3>
+                        <p id="partnerCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Applications</h3>
+                        <p id="totalCount">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT APPLICATIONS -->
+            <section id="applications" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Recent Applications</h2>
+                    <p>Review the latest FarmSphere applications.</p>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Applicant Name</th>
+                                <th>Category</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationTable">
+
+                            <!-- Applications are displayed by admin.js -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FARMER MANAGEMENT -->
+            <section id="farmers" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Farmer Management</h2>
+                    <p>Manage farmer registrations and engagement.</p>
+                </div>
+
+                <div class="management-card">
+                    <h3>Farmers</h3>
+                    <p>
+                        This section will display registered farmers,
+                        their locations and farming activities.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- INVESTOR MANAGEMENT -->
+            <section id="investors" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Investor Management</h2>
+                    <p>Manage investment applications and relationships.</p>
+                </div>
+
+                <div class="management-card">
+                    <h3>Investors</h3>
+                    <p>
+                        This section will display investor applications,
+                        investment interests and review progress.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PARTNER MANAGEMENT -->
+            <section id="partners" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Partnership Management</h2>
+                    <p>Manage FarmSphere partnership applications.</p>
+                </div>
+
+                <div class="management-card">
+                    <h3>Partners</h3>
+                    <p>
+                        This section will display partnership applications,
+                        proposed collaborations and partnership status.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; <span id="year"></span> FarmSphere.
+                    All rights reserved.
+                </p>
+
+                <p>Growing Agriculture. Connecting Opportunities.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- FarmSphere dashboard functionality -->
+    <script src="admin.js"></script>
+
 </body>
 </html>

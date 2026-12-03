@@ -1,13 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FarmSphere | Administration</title>
 
-    <meta name="description" content="FarmSphere administration dashboard for managing farmers, investors, partners and applications.">
+    <meta name="description" content="FarmSphere administration dashboard for managing farmers, investors, partners, applications, analytics, reports and administrator accounts.">
 
     <link rel="stylesheet" href="admin.css">
 
@@ -17,204 +18,688 @@
     <!-- Chart.js analytics library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <!-- Excel export library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- PDF export libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
     <!-- FarmSphere Supabase configuration -->
     <script src="supabase-config.js"></script>
 </head>
 
 <body>
 
-    <div class="dashboard-container">
+<div class="dashboard-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <!-- SIDEBAR -->
 
-            <div class="sidebar-header">
-                <h2>Farm<span>Sphere</span></h2>
-                <p>Administration</p>
-            </div>
+    <aside class="sidebar">
 
-            <nav class="sidebar-nav" aria-label="Administration navigation">
+        <div class="sidebar-header">
+            <h2>Farm<span>Sphere</span></h2>
+            <p>Administration</p>
+        </div>
 
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="#analytics">Analytics</a>
-                <a href="#farmers">Farmers</a>
-                <a href="#investors">Investors</a>
-                <a href="#partners">Partners</a>
-                <a href="#applications">Applications</a>
-                <a href="index.html">Back to Website</a>
+        <nav class="sidebar-nav" aria-label="Administration navigation">
 
-            </nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#reports">Reports</a>
+            <a href="#farmers">Farmers</a>
+            <a href="#investors">Investors</a>
+            <a href="#partners">Partners</a>
+            <a href="#applications">Applications</a>
 
-            <div class="sidebar-footer">
-                <p>Growing Agriculture.</p>
-                <p>Connecting Opportunities.</p>
-            </div>
+            <a
+                href="#userManagement"
+                id="userManagementNav"
+                hidden
+            >
+                User Management
+            </a>
 
-        </aside>
+            <a href="index.html">Back to Website</a>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+        </nav>
 
-            <!-- DASHBOARD HEADER -->
-            <header class="dashboard-header">
+        <div class="sidebar-footer">
+            <p>Growing Agriculture.</p>
+            <p>Connecting Opportunities.</p>
+        </div>
 
-                <div>
-                    <h1>Administration Dashboard</h1>
-                    <p>Welcome to the FarmSphere management portal.</p>
-                </div>
+    </aside>
 
-                <div class="header-actions">
 
-                    <button id="refreshButton" type="button">
-                        Refresh Dashboard
-                    </button>
+    <!-- MAIN CONTENT -->
 
-                    <button id="logoutButton" type="button">
-                        Logout
-                    </button>
+    <main class="main-content">
 
-                </div>
 
-            </header>
+        <!-- DASHBOARD HEADER -->
 
-            <!-- DASHBOARD OVERVIEW -->
-            <section id="dashboard" class="dashboard-section">
+        <header class="dashboard-header">
 
-                <div class="section-heading">
-                    <h2>Overview</h2>
-                    <p>Live summary of FarmSphere registrations and applications.</p>
-                </div>
+            <div>
+                <h1>Administration Dashboard</h1>
 
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-                        <h3>Total Farmers</h3>
-                        <p id="farmerCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Total Investors</h3>
-                        <p id="investorCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Total Partners</h3>
-                        <p id="partnerCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Total Applications</h3>
-                        <p id="totalCount">0</p>
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- ANALYTICS DASHBOARD -->
-            <section id="analytics" class="dashboard-section">
-
-                <div class="section-heading">
-                    <h2>FarmSphere Analytics</h2>
-                    <p>
-                        Monitor registrations, application progress
-                        and monthly growth.
-                    </p>
-                </div>
-
-                <!-- APPROVAL RATE -->
-                <div class="stats-grid analytics-stats">
-
-                    <div class="stat-card">
-                        <h3>Approved Applications</h3>
-                        <p id="approvedCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Pending Applications</h3>
-                        <p id="pendingCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Under Review</h3>
-                        <p id="reviewCount">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Approval Rate</h3>
-                        <p id="approvalRate">0%</p>
-                    </div>
-
-                </div>
-
-                <!-- CHARTS -->
-                <div class="analytics-grid">
-
-                    <div class="management-card chart-card">
-                        <h3>Applicant Distribution</h3>
-                        <p>Farmers, investors and partners.</p>
-
-                        <div class="chart-container">
-                            <canvas id="applicantDistributionChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="management-card chart-card">
-                        <h3>Application Status Breakdown</h3>
-                        <p>Current application review progress.</p>
-
-                        <div class="chart-container">
-                            <canvas id="applicationStatusChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="management-card chart-card chart-wide">
-                        <h3>Monthly Application Trends</h3>
-                        <p>Track application submissions over time.</p>
-
-                        <div class="chart-container trend-chart">
-                            <canvas id="monthlyApplicationsChart"></canvas>
-                        </div>
-                    </div>
-
-                </div>
-
-                <p id="analyticsMessage" class="analytics-message">
-                    Analytics will appear after applications are loaded.
+                <p>
+                    Welcome to the FarmSphere management portal.
                 </p>
 
-            </section>
+                <p id="currentAdminInfo">
+                    Administrator
+                </p>
+            </div>
 
-            <!-- APPLICATION MANAGEMENT -->
-            <section id="applications" class="dashboard-section">
+            <div class="header-actions">
 
-                <div class="section-heading">
-                    <h2>Applications Management</h2>
-                    <p>
-                        View, review and update applications received
-                        through FarmSphere registration forms.
-                    </p>
+                <button id="refreshButton" type="button">
+                    Refresh Dashboard
+                </button>
+
+                <button id="logoutButton" type="button">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD OVERVIEW -->
+
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Overview</h2>
+
+                <p>
+                    Live summary of FarmSphere registrations
+                    and applications.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Farmers</h3>
+                    <p id="farmerCount">0</p>
                 </div>
+
+                <div class="stat-card">
+                    <h3>Total Investors</h3>
+                    <p id="investorCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Partners</h3>
+                    <p id="partnerCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Applications</h3>
+                    <p id="totalCount">0</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS DASHBOARD -->
+
+        <section id="analytics" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>FarmSphere Analytics</h2>
+
+                <p>
+                    Monitor registrations, application progress
+                    and monthly growth.
+                </p>
+
+            </div>
+
+            <div class="stats-grid analytics-stats">
+
+                <div class="stat-card">
+                    <h3>Approved Applications</h3>
+                    <p id="approvedCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Applications</h3>
+                    <p id="pendingCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Under Review</h3>
+                    <p id="reviewCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approval Rate</h3>
+                    <p id="approvalRate">0%</p>
+                </div>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="management-card chart-card">
+                    <h3>Applicant Distribution</h3>
+                    <p>Farmers, investors and partners.</p>
+
+                    <div class="chart-container">
+                        <canvas id="applicantDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="management-card chart-card">
+                    <h3>Application Status Breakdown</h3>
+                    <p>Current application review progress.</p>
+
+                    <div class="chart-container">
+                        <canvas id="applicationStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="management-card chart-card chart-wide">
+                    <h3>Monthly Application Trends</h3>
+                    <p>Track application submissions over time.</p>
+
+                    <div class="chart-container trend-chart">
+                        <canvas id="monthlyApplicationsChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="analyticsMessage" class="analytics-message">
+                Analytics will appear after applications are loaded.
+            </p>
+
+        </section>
+
+
+        <!-- ADVANCED REPORTING -->
+
+        <section id="reports" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Advanced Reporting</h2>
+
+                <p>
+                    Generate, filter and export FarmSphere
+                    application reports.
+                </p>
+
+            </div>
+
+            <div class="management-card">
+
+                <h3>Report Filters</h3>
+
+                <div class="report-filters">
+
+                    <div class="filter-group">
+                        <label for="reportCategory">Applicant Category</label>
+
+                        <select id="reportCategory">
+                            <option value="All">All Categories</option>
+                            <option value="Farmer">Farmers</option>
+                            <option value="Investor">Investors</option>
+                            <option value="Partner">Partners</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="reportStatus">Application Status</label>
+
+                        <select id="reportStatus">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="reportCounty">County</label>
+
+                        <select id="reportCounty">
+                            <option value="All">All Counties</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="reportStartDate">Start Date</label>
+                        <input type="date" id="reportStartDate">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="reportEndDate">End Date</label>
+                        <input type="date" id="reportEndDate">
+                    </div>
+
+                    <div class="filter-group report-filter-actions">
+
+                        <button type="button" id="generateReportButton">
+                            Generate Report
+                        </button>
+
+                        <button type="button" id="clearReportFiltersButton">
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid analytics-stats report-summary">
+
+                <div class="stat-card">
+                    <h3>Filtered Applications</h3>
+                    <p id="reportTotalCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approved</h3>
+                    <p id="reportApprovedCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="reportPendingCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Under Review</h3>
+                    <p id="reportReviewCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="management-card report-export-card">
+
+                <div>
+                    <h3>Export Report</h3>
+                    <p>Download the filtered application report.</p>
+                </div>
+
+                <div class="report-export-buttons">
+
+                    <button type="button" id="exportCsvButton">
+                        Export CSV
+                    </button>
+
+                    <button type="button" id="exportExcelButton">
+                        Export Excel
+                    </button>
+
+                    <button type="button" id="exportPdfButton">
+                        Export PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h3>Report Results</h3>
+
+                <p id="reportResultMessage">
+                    Generate a report to view application results.
+                </p>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Category</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>County</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable">
+                        <tr>
+                            <td colspan="7">No report generated yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION MANAGEMENT -->
+
+        <section id="applications" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Applications Management</h2>
+
+                <p>
+                    View, review and update applications received
+                    through FarmSphere registration forms.
+                </p>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationTable">
+                        <tr>
+                            <td colspan="5">Loading applications...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FARMER MANAGEMENT -->
+
+        <section id="farmers" class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Farmer Management</h2>
+                <p>Manage farmer registrations and engagement.</p>
+            </div>
+
+            <div class="management-card">
+                <h3>Farmers</h3>
+
+                <p>
+                    Farmer registrations received through the
+                    FarmSphere platform are displayed in the
+                    Applications Management section.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- INVESTOR MANAGEMENT -->
+
+        <section id="investors" class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Investor Management</h2>
+                <p>Manage investment applications and relationships.</p>
+            </div>
+
+            <div class="management-card">
+                <h3>Investors</h3>
+
+                <p>
+                    Investor applications, investment interests
+                    and review progress are available in the
+                    Applications Management section.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- PARTNERSHIP MANAGEMENT -->
+
+        <section id="partners" class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Partnership Management</h2>
+                <p>Manage FarmSphere partnership applications.</p>
+            </div>
+
+            <div class="management-card">
+                <h3>Partners</h3>
+
+                <p>
+                    Partnership applications, proposed collaborations
+                    and partnership status are available in the
+                    Applications Management section.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- USER MANAGEMENT: SUPER ADMINISTRATOR ONLY -->
+
+        <section id="userManagement" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+
+                <h2>User Management</h2>
+
+                <p>
+                    Manage FarmSphere administrator accounts,
+                    responsibilities and access permissions.
+                </p>
+
+            </div>
+
+
+            <!-- ADMINISTRATOR SUMMARY -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Administrators</h3>
+                    <p id="adminTotalCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Administrators</h3>
+                    <p id="adminActiveCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Inactive Administrators</h3>
+                    <p id="adminInactiveCount">0</p>
+                </div>
+
+            </div>
+
+
+            <!-- INVITE ADMINISTRATOR -->
+
+            <div class="management-card">
+
+                <h3>Invite New Administrator</h3>
+
+                <p>
+                    Invite a trusted team member to join the
+                    FarmSphere administration team.
+                </p>
+
+                <p>
+                    The invited person will receive an email
+                    containing instructions to accept the invitation.
+                </p>
+
+                <form id="inviteAdminForm">
+
+                    <div class="report-filters">
+
+                        <div class="filter-group">
+
+                            <label for="inviteAdminName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="inviteAdminName"
+                                name="full_name"
+                                placeholder="Enter administrator's full name"
+                                minlength="2"
+                                maxlength="100"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="filter-group">
+
+                            <label for="inviteAdminEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="inviteAdminEmail"
+                                name="email"
+                                placeholder="Enter administrator's email"
+                                maxlength="254"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="filter-group">
+
+                            <label for="inviteAdminRole">
+                                Administrator Role
+                            </label>
+
+                            <select
+                                id="inviteAdminRole"
+                                name="role"
+                                required
+                            >
+
+                                <option value="">
+                                    Select an administrator role
+                                </option>
+
+                                <option value="Application Manager">
+                                    Application Manager
+                                </option>
+
+                                <option value="Farmer Relations Officer">
+                                    Farmer Relations Officer
+                                </option>
+
+                                <option value="Investor Relations Officer">
+                                    Investor Relations Officer
+                                </option>
+
+                                <option value="Partnership Manager">
+                                    Partnership Manager
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div style="margin-top: 18px;">
+
+                        <button
+                            type="submit"
+                            id="inviteAdminButton"
+                        >
+                            Send Administrator Invitation
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="inviteAdminMessage"
+                    role="status"
+                    aria-live="polite"
+                    style="margin-top: 15px;"
+                >
+                    Complete the form to invite a new administrator.
+                </p>
+
+            </div>
+
+
+            <!-- ADMINISTRATOR DIRECTORY -->
+
+            <div class="management-card">
+
+                <h3>Administrator Directory</h3>
+
+                <p>
+                    Review administrator accounts and manage
+                    their assigned roles and access.
+                </p>
+
+                <p
+                    id="userManagementMessage"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Administrator records will appear here.
+                </p>
 
                 <div class="table-container">
 
                     <table>
 
                         <thead>
+
                             <tr>
-                                <th>Applicant Name</th>
-                                <th>Category</th>
-                                <th>Date Submitted</th>
-                                <th>Status</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                                <th>Date Created</th>
                                 <th>Actions</th>
                             </tr>
+
                         </thead>
 
-                        <tbody id="applicationTable">
+                        <tbody id="adminUsersTable">
 
                             <tr>
-                                <td colspan="5">
-                                    Loading applications...
+                                <td colspan="6">
+                                    Loading administrator accounts...
                                 </td>
                             </tr>
 
@@ -224,94 +709,79 @@
 
                 </div>
 
-            </section>
+            </div>
 
-            <!-- FARMER MANAGEMENT -->
-            <section id="farmers" class="dashboard-section">
 
-                <div class="section-heading">
-                    <h2>Farmer Management</h2>
-                    <p>Manage farmer registrations and engagement.</p>
-                </div>
+            <!-- ROLE INFORMATION -->
 
-                <div class="management-card">
+            <div class="management-card">
 
-                    <h3>Farmers</h3>
+                <h3>Administrator Roles and Permissions</h3>
+
+                <div class="role-information">
+
+                    <h4>Super Administrator</h4>
 
                     <p>
-                        Farmer registrations received through the
-                        FarmSphere platform are displayed in the
-                        Applications Management section.
+                        Full access to administrator accounts,
+                        applications, analytics and reports.
+                    </p>
+
+                    <h4>Application Manager</h4>
+
+                    <p>
+                        Manages all farmer, investor and
+                        partnership applications.
+                    </p>
+
+                    <h4>Farmer Relations Officer</h4>
+
+                    <p>
+                        Manages farmer registrations and applications.
+                    </p>
+
+                    <h4>Investor Relations Officer</h4>
+
+                    <p>
+                        Manages investor applications and relationships.
+                    </p>
+
+                    <h4>Partnership Manager</h4>
+
+                    <p>
+                        Manages partnership applications and relationships.
                     </p>
 
                 </div>
 
-            </section>
+            </div>
 
-            <!-- INVESTOR MANAGEMENT -->
-            <section id="investors" class="dashboard-section">
+        </section>
 
-                <div class="section-heading">
-                    <h2>Investor Management</h2>
-                    <p>Manage investment applications and relationships.</p>
-                </div>
 
-                <div class="management-card">
+        <!-- FOOTER -->
 
-                    <h3>Investors</h3>
+        <footer class="dashboard-footer">
 
-                    <p>
-                        Investor applications, investment interests
-                        and review progress are available in the
-                        Applications Management section.
-                    </p>
+            <p>
+                &copy; <span id="year"></span> FarmSphere.
+                All rights reserved.
+            </p>
 
-                </div>
+            <p>
+                Growing Agriculture. Connecting Opportunities.
+            </p>
 
-            </section>
+        </footer>
 
-            <!-- PARTNERSHIP MANAGEMENT -->
-            <section id="partners" class="dashboard-section">
+    </main>
 
-                <div class="section-heading">
-                    <h2>Partnership Management</h2>
-                    <p>Manage FarmSphere partnership applications.</p>
-                </div>
+</div>
 
-                <div class="management-card">
 
-                    <h3>Partners</h3>
+<!-- FARMSPHERE DASHBOARD FUNCTIONALITY -->
 
-                    <p>
-                        Partnership applications, proposed collaborations
-                        and partnership status are available in the
-                        Applications Management section.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <!-- FOOTER -->
-            <footer class="dashboard-footer">
-
-                <p>
-                    &copy; <span id="year"></span> FarmSphere.
-                    All rights reserved.
-                </p>
-
-                <p>
-                    Growing Agriculture. Connecting Opportunities.
-                </p>
-
-            </footer>
-
-        </main>
-
-    </div>
-
-    <!-- FarmSphere dashboard functionality -->
-    <script src="admin.js"></script>
+<script src="admin.js"></script>
 
 </body>
 </html>

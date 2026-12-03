@@ -9,11 +9,13 @@
 
     <meta name="description" content="FarmSphere administration dashboard for managing farmers, investors, partners and applications.">
 
-    <!-- Dashboard stylesheet -->
     <link rel="stylesheet" href="admin.css">
 
     <!-- Supabase JavaScript library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Chart.js analytics library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- FarmSphere Supabase configuration -->
     <script src="supabase-config.js"></script>
@@ -33,29 +35,13 @@
 
             <nav class="sidebar-nav" aria-label="Administration navigation">
 
-                <a href="#dashboard" class="active">
-                    Dashboard
-                </a>
-
-                <a href="#farmers">
-                    Farmers
-                </a>
-
-                <a href="#investors">
-                    Investors
-                </a>
-
-                <a href="#partners">
-                    Partners
-                </a>
-
-                <a href="#applications">
-                    Applications
-                </a>
-
-                <a href="index.html">
-                    Back to Website
-                </a>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#farmers">Farmers</a>
+                <a href="#investors">Investors</a>
+                <a href="#partners">Partners</a>
+                <a href="#applications">Applications</a>
+                <a href="index.html">Back to Website</a>
 
             </nav>
 
@@ -65,7 +51,6 @@
             </div>
 
         </aside>
-
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
@@ -80,29 +65,26 @@
 
                 <div class="header-actions">
 
-    <button id="refreshButton" type="button">
-        Refresh Dashboard
-    </button>
+                    <button id="refreshButton" type="button">
+                        Refresh Dashboard
+                    </button>
 
-    <button id="logoutButton" type="button">
-        Logout
-    </button>
+                    <button id="logoutButton" type="button">
+                        Logout
+                    </button>
 
-</div>
+                </div>
 
             </header>
-
 
             <!-- DASHBOARD OVERVIEW -->
             <section id="dashboard" class="dashboard-section">
 
                 <div class="section-heading">
                     <h2>Overview</h2>
-                    <p>Summary of FarmSphere registrations and applications.</p>
+                    <p>Live summary of FarmSphere registrations and applications.</p>
                 </div>
 
-
-                <!-- STATISTICS -->
                 <div class="stats-grid">
 
                     <div class="stat-card">
@@ -129,13 +111,89 @@
 
             </section>
 
+            <!-- ANALYTICS DASHBOARD -->
+            <section id="analytics" class="dashboard-section">
 
-            <!-- RECENT APPLICATIONS -->
+                <div class="section-heading">
+                    <h2>FarmSphere Analytics</h2>
+                    <p>
+                        Monitor registrations, application progress
+                        and monthly growth.
+                    </p>
+                </div>
+
+                <!-- APPROVAL RATE -->
+                <div class="stats-grid analytics-stats">
+
+                    <div class="stat-card">
+                        <h3>Approved Applications</h3>
+                        <p id="approvedCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Applications</h3>
+                        <p id="pendingCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Under Review</h3>
+                        <p id="reviewCount">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Approval Rate</h3>
+                        <p id="approvalRate">0%</p>
+                    </div>
+
+                </div>
+
+                <!-- CHARTS -->
+                <div class="analytics-grid">
+
+                    <div class="management-card chart-card">
+                        <h3>Applicant Distribution</h3>
+                        <p>Farmers, investors and partners.</p>
+
+                        <div class="chart-container">
+                            <canvas id="applicantDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="management-card chart-card">
+                        <h3>Application Status Breakdown</h3>
+                        <p>Current application review progress.</p>
+
+                        <div class="chart-container">
+                            <canvas id="applicationStatusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="management-card chart-card chart-wide">
+                        <h3>Monthly Application Trends</h3>
+                        <p>Track application submissions over time.</p>
+
+                        <div class="chart-container trend-chart">
+                            <canvas id="monthlyApplicationsChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="analyticsMessage" class="analytics-message">
+                    Analytics will appear after applications are loaded.
+                </p>
+
+            </section>
+
+            <!-- APPLICATION MANAGEMENT -->
             <section id="applications" class="dashboard-section">
 
                 <div class="section-heading">
-                    <h2>Recent Applications</h2>
-                    <p>Review the latest FarmSphere applications.</p>
+                    <h2>Applications Management</h2>
+                    <p>
+                        View, review and update applications received
+                        through FarmSphere registration forms.
+                    </p>
                 </div>
 
                 <div class="table-container">
@@ -148,12 +206,17 @@
                                 <th>Category</th>
                                 <th>Date Submitted</th>
                                 <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
 
                         <tbody id="applicationTable">
 
-                            <!-- Applications are displayed by admin.js -->
+                            <tr>
+                                <td colspan="5">
+                                    Loading applications...
+                                </td>
+                            </tr>
 
                         </tbody>
 
@@ -162,7 +225,6 @@
                 </div>
 
             </section>
-
 
             <!-- FARMER MANAGEMENT -->
             <section id="farmers" class="dashboard-section">
@@ -173,15 +235,18 @@
                 </div>
 
                 <div class="management-card">
+
                     <h3>Farmers</h3>
+
                     <p>
-                        This section will display registered farmers,
-                        their locations and farming activities.
+                        Farmer registrations received through the
+                        FarmSphere platform are displayed in the
+                        Applications Management section.
                     </p>
+
                 </div>
 
             </section>
-
 
             <!-- INVESTOR MANAGEMENT -->
             <section id="investors" class="dashboard-section">
@@ -192,17 +257,20 @@
                 </div>
 
                 <div class="management-card">
+
                     <h3>Investors</h3>
+
                     <p>
-                        This section will display investor applications,
-                        investment interests and review progress.
+                        Investor applications, investment interests
+                        and review progress are available in the
+                        Applications Management section.
                     </p>
+
                 </div>
 
             </section>
 
-
-            <!-- PARTNER MANAGEMENT -->
+            <!-- PARTNERSHIP MANAGEMENT -->
             <section id="partners" class="dashboard-section">
 
                 <div class="section-heading">
@@ -211,15 +279,18 @@
                 </div>
 
                 <div class="management-card">
+
                     <h3>Partners</h3>
+
                     <p>
-                        This section will display partnership applications,
-                        proposed collaborations and partnership status.
+                        Partnership applications, proposed collaborations
+                        and partnership status are available in the
+                        Applications Management section.
                     </p>
+
                 </div>
 
             </section>
-
 
             <!-- FOOTER -->
             <footer class="dashboard-footer">
@@ -229,14 +300,15 @@
                     All rights reserved.
                 </p>
 
-                <p>Growing Agriculture. Connecting Opportunities.</p>
+                <p>
+                    Growing Agriculture. Connecting Opportunities.
+                </p>
 
             </footer>
 
         </main>
 
     </div>
-
 
     <!-- FarmSphere dashboard functionality -->
     <script src="admin.js"></script>

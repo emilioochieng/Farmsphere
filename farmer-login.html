@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Login | TerraPulse AI</title>
+
+    <meta name="theme-color" content="#174d35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f1e7;
+            color: #1c2b22;
+            font-family: "DM Sans", sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 20px 7%;
+            border-bottom: 1px solid #e2e6dc;
+        }
+
+        .logo {
+            color: #174d35;
+            font-family: "Manrope", sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #83a94b;
+        }
+
+        .main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            padding: 42px;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(23, 77, 53, 0.08);
+        }
+
+        .eyebrow {
+            color: #83a94b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: "Manrope", sans-serif;
+            color: #174d35;
+            font-size: 30px;
+            margin-top: 13px;
+        }
+
+        .intro {
+            color: #68756b;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 10px 0 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e6dc;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #83a94b;
+            box-shadow: 0 0 0 3px rgba(131, 169, 75, 0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #174d35;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            padding: 15px;
+            background: #174d35;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-button:hover {
+            background: #103b2a;
+        }
+
+        .submit-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ee;
+            color: #a83226;
+        }
+
+        .message.success {
+            display: block;
+            background: #edf4e8;
+            color: #174d35;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #68756b;
+            font-size: 13px;
+        }
+
+        .register-link a,
+        .back-link {
+            color: #174d35;
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #68756b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            Farm<span>Sphere</span>
+        </a>
+    </header>
+
+    <main class="main">
+
+        <section class="login-card">
+
+            <span class="eyebrow">TERRAPULSE AI FARMER PORTAL</span>
+
+            <h1>Welcome back.</h1>
+
+            <p class="intro">
+                Sign in to manage your farms, submit soil observations
+                and access your agricultural recommendations.
+            </p>
+
+            <form id="farmerLoginForm">
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="loginButton"
+                >
+                    Sign In to TerraPulse
+                </button>
+
+                <div
+                    id="loginMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <p class="register-link">
+                New to TerraPulse?
+                <a href="farmer-register.html">Register as a farmer</a>
+            </p>
+
+            <a href="terrapulse.html" class="back-link">
+                ← Back to TerraPulse AI
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        &copy; <span id="year"></span> FarmSphere. All rights reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
+
+        const loginForm = document.getElementById("farmerLoginForm");
+        const loginButton = document.getElementById("loginButton");
+        const loginMessage = document.getElementById("loginMessage");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        function showMessage(message, type) {
+            loginMessage.textContent = message;
+            loginMessage.className = "message " + type;
+        }
+
+        togglePassword.addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
+        });
+
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            loginMessage.className = "message";
+            loginMessage.textContent = "";
+
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                const accountType =
+                    data.user?.user_metadata?.account_type;
+
+                if (accountType !== "farmer") {
+                    await supabaseClient.auth.signOut();
+
+                    showMessage(
+                        "This portal is for registered farmer accounts only. Please use the correct login portal.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                showMessage(
+                    "Login successful. Opening your farmer dashboard...",
+                    "success"
+                );
+
+                window.location.href = "farmer-dashboard.html";
+
+            } catch (error) {
+                showMessage(
+                    error.message || "Unable to sign in. Please try again.",
+                    "error"
+                );
+
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In to TerraPulse";
+            }
+        });
+    </script>
+
+</body>
+</html>

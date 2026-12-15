@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TerraPulse AI | Smart Farming Platform</title>
+
+    <meta name="description" content="TerraPulse AI by FarmSphere helps farmers manage farms, access soil assessments, receive crop guidance and connect with agricultural experts.">
+
+    <meta name="theme-color" content="#174d35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="terrapulse.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="tp-header">
+        <div class="tp-container tp-header-inner">
+
+            <a href="index.html" class="tp-brand">
+                <span class="tp-brand-icon">🌱</span>
+                <span>
+                    <strong>TerraPulse AI</strong>
+                    <small>Powered by FarmSphere</small>
+                </span>
+            </a>
+
+            <button class="tp-menu-toggle" id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="tp-nav" id="mainNavigation">
+                <a href="index.html">FarmSphere</a>
+                <a href="#overview">Overview</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="tp-header-actions">
+                <a href="farmer-login.html" class="tp-login-link">Sign in</a>
+                <a href="farmer-register.html" class="tp-button tp-button-primary">
+                    Join as a farmer
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="tp-hero" id="overview">
+            <div class="tp-container tp-hero-grid">
+
+                <div class="tp-hero-content">
+
+                    <span class="tp-eyebrow">
+                        FARMING INTELLIGENCE PLATFORM
+                    </span>
+
+                    <h1>
+                        Smarter Soil.<br>
+                        Better Farming.<br>
+                        <span>Higher Yields.</span>
+                    </h1>
+
+                    <p>
+                        TerraPulse AI connects farmers with practical
+                        agricultural insights, farm management tools,
+                        soil assessment workflows and crop guidance.
+                    </p>
+
+                    <div class="tp-hero-actions">
+                        <a href="farmer-register.html"
+                           class="tp-button tp-button-primary">
+                            Get started
+                        </a>
+
+                        <a href="#features"
+                           class="tp-button tp-button-outline">
+                            Explore platform
+                        </a>
+                    </div>
+
+                    <div class="tp-hero-note">
+                        <span>✓</span>
+                        Free farmer registration
+                    </div>
+
+                </div>
+
+                <div class="tp-hero-visual">
+                    <div class="tp-visual-card">
+
+                        <div class="tp-visual-top">
+                            <span>TerraPulse</span>
+                            <span class="tp-live-indicator">
+                                ● Farmer platform
+                            </span>
+                        </div>
+
+                        <div class="tp-visual-illustration">
+                            <div class="tp-sun"></div>
+                            <div class="tp-field field-one"></div>
+                            <div class="tp-field field-two"></div>
+                            <div class="tp-field field-three"></div>
+                            <div class="tp-plant">🌱</div>
+                        </div>
+
+                        <div class="tp-visual-bottom">
+                            <div>
+                                <small>Farm management</small>
+                                <strong>Organise your farm</strong>
+                            </div>
+
+                            <div class="tp-visual-icon">🌾</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PLATFORM INTRODUCTION -->
+        <section class="tp-intro">
+            <div class="tp-container">
+
+                <div class="tp-section-heading">
+                    <span class="tp-eyebrow">ONE CONNECTED PLATFORM</span>
+
+                    <h2>
+                        Technology that works<br>
+                        alongside farmers.
+                    </h2>
+
+                    <p>
+                        TerraPulse AI is designed to support farmers
+                        throughout the agricultural journey, from
+                        registering farms to receiving practical
+                        recommendations and expert support.
+                    </p>
+                </div>
+
+                <div class="tp-stats-grid">
+
+                    <div class="tp-stat">
+                        <strong>47</strong>
+                        <span>Counties in Kenya</span>
+                    </div>
+
+                    <div class="tp-stat">
+                        <strong>Free</strong>
+                        <span>Farmer registration</span>
+                    </div>
+
+                    <div class="tp-stat">
+                        <strong>24/7</strong>
+                        <span>Digital platform access</span>
+                    </div>
+
+                    <div class="tp-stat">
+                        <strong>1</strong>
+                        <span>Connected farming ecosystem</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="tp-features" id="features">
+            <div class="tp-container">
+
+                <div class="tp-section-heading">
+                    <span class="tp-eyebrow">PLATFORM CAPABILITIES</span>
+
+                    <h2>
+                        Everything starts<br>
+                        with your farm.
+                    </h2>
+
+                    <p>
+                        Access practical tools designed to help you
+                        understand, manage and improve your farming
+                        activities.
+                    </p>
+                </div>
+
+                <div class="tp-feature-grid">
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">🌍</div>
+
+                        <h3>Farm management</h3>
+
+                        <p>
+                            Register your farms, record farm locations,
+                            capture farm sizes and organise your
+                            agricultural activities.
+                        </p>
+
+                        <a href="farmer-login.html">
+                            Access your farms →
+                        </a>
+                    </article>
+
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">🧪</div>
+
+                        <h3>Soil assessment</h3>
+
+                        <p>
+                            Submit farm photographs and soil assessment
+                            requests for observation and review by
+                            agricultural experts.
+                        </p>
+
+                        <a href="farmer-login.html">
+                            Start an assessment →
+                        </a>
+                    </article>
+
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">🌾</div>
+
+                        <h3>Crop advisory</h3>
+
+                        <p>
+                            Access crop recommendations and practical
+                            planting guidance based on available
+                            farm and soil information.
+                        </p>
+
+                        <a href="farmer-login.html">
+                            View crop guidance →
+                        </a>
+                    </article>
+
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">📊</div>
+
+                        <h3>Farm reports</h3>
+
+                        <p>
+                            Keep track of farm records, soil assessment
+                            submissions and recommendations in one
+                            organised place.
+                        </p>
+
+                        <a href="farmer-login.html">
+                            Explore your records →
+                        </a>
+                    </article>
+
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">👨🏽‍🌾</div>
+
+                        <h3>Agronomist support</h3>
+
+                        <p>
+                            Connect farm assessment workflows with
+                            agricultural expertise and professional
+                            review.
+                        </p>
+
+                        <a href="#contact">
+                            Learn about support →
+                        </a>
+                    </article>
+
+
+                    <article class="tp-feature-card">
+                        <div class="tp-feature-icon">📱</div>
+
+                        <h3>Digital farm access</h3>
+
+                        <p>
+                            Access your farming information through
+                            a connected digital platform designed
+                            for convenient use.
+                        </p>
+
+                        <a href="farmer-register.html">
+                            Create your account →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="tp-how" id="how-it-works">
+            <div class="tp-container">
+
+                <div class="tp-section-heading">
+                    <span class="tp-eyebrow">GETTING STARTED</span>
+
+                    <h2>
+                        Your farming journey<br>
+                        starts here.
+                    </h2>
+                </div>
+
+                <div class="tp-steps-grid">
+
+                    <div class="tp-step">
+                        <span class="tp-step-number">01</span>
+                        <div class="tp-step-icon">📝</div>
+                        <h3>Create an account</h3>
+                        <p>
+                            Register as a farmer using your basic
+                            contact and farming information.
+                        </p>
+                    </div>
+
+                    <div class="tp-step">
+                        <span class="tp-step-number">02</span>
+                        <div class="tp-step-icon">🚜</div>
+                        <h3>Register your farm</h3>
+                        <p>
+                            Add your farm location, size, farming
+                            activities, crops and livestock.
+                        </p>
+                    </div>
+
+                    <div class="tp-step">
+                        <span class="tp-step-number">03</span>
+                        <div class="tp-step-icon">🔬</div>
+                        <h3>Submit an assessment</h3>
+                        <p>
+                            Submit soil assessment information and
+                            relevant farm photographs for review.
+                        </p>
+                    </div>
+
+                    <div class="tp-step">
+                        <span class="tp-step-number">04</span>
+                        <div class="tp-step-icon">📈</div>
+                        <h3>Access guidance</h3>
+                        <p>
+                            Follow available assessment results,
+                            recommendations and expert guidance.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="tp-cta">
+            <div class="tp-container tp-cta-inner">
+
+                <div>
+                    <span class="tp-eyebrow">GROW WITH CONFIDENCE</span>
+
+                    <h2>
+                        Your farm deserves<br>
+                        better information.
+                    </h2>
+
+                    <p>
+                        Join TerraPulse AI and become part of a
+                        connected farming ecosystem built around
+                        Kenyan agriculture.
+                    </p>
+                </div>
+
+                <div class="tp-cta-actions">
+                    <a href="farmer-register.html"
+                       class="tp-button tp-button-light">
+                        Register for free
+                    </a>
+
+                    <a href="farmer-login.html"
+                       class="tp-cta-login">
+                        Already registered? Sign in →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="tp-footer" id="contact">
+        <div class="tp-container">
+
+            <div class="tp-footer-grid">
+
+                <div class="tp-footer-brand">
+                    <a href="index.html" class="tp-brand">
+                        <span class="tp-brand-icon">🌱</span>
+
+                        <span>
+                            <strong>TerraPulse AI</strong>
+                            <small>Powered by FarmSphere</small>
+                        </span>
+                    </a>
+
+                    <p>
+                        Smarter soil, better farming and stronger
+                        agricultural opportunities through technology
+                        and expertise.
+                    </p>
+                </div>
+
+
+                <div class="tp-footer-links">
+                    <h4>Platform</h4>
+                    <a href="#overview">Overview</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="farmer-register.html">Farmer registration</a>
+                </div>
+
+
+                <div class="tp-footer-links">
+                    <h4>Account</h4>
+                    <a href="farmer-login.html">Farmer sign in</a>
+                    <a href="farmer-register.html">Create account</a>
+                    <a href="index.html">FarmSphere website</a>
+                    <a href="login.html">Administration</a>
+                </div>
+
+
+                <div class="tp-footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:farmsphere.ke@gmail.com">
+                        farmsphere.ke@gmail.com
+                    </a>
+                    <span>Kenya</span>
+                </div>
+
+            </div>
+
+            <div class="tp-footer-bottom">
+                <p>
+                    © <span id="currentYear"></span>
+                    FarmSphere. All rights reserved.
+                </p>
+
+                <p>
+                    TerraPulse AI — Smarter Soil. Better Farming.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- PAGE NAVIGATION -->
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNavigation = document.getElementById("mainNavigation");
+
+        if (menuToggle && mainNavigation) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mainNavigation.classList.toggle("open");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen ? "Close navigation" : "Open navigation"
+                );
+            });
+
+            mainNavigation.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    mainNavigation.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                });
+            });
+        }
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

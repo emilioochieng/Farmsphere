@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TerraPulse AI | Farmer Registration</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f1e7;
+            font-family: Arial, sans-serif;
+            padding: 25px 15px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 540px;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #174d35;
+            margin-bottom: 5px;
+        }
+
+        .brand {
+            text-align: center;
+            color: #83a94b;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin: 20px 0 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #174d35;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #83a94b;
+            border-color: #174d35;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #174d35;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #103b2a;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #registerMessage {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            line-height: 2;
+        }
+
+        .links a {
+            color: #174d35;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .notice {
+            background: #f4f1e7;
+            border-left: 4px solid #83a94b;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="register-container">
+
+    <h1>TerraPulse AI</h1>
+
+    <p class="brand">Smarter Soil. Better Farming. Higher Yields.</p>
+
+    <p class="subtitle">
+        Create your farmer account and start accessing
+        smarter agricultural services.
+    </p>
+
+    <div class="notice">
+        Register your personal details first.
+        You will add your farm information after signing in.
+    </div>
+
+    <form id="registerForm">
+
+        <label for="fullName">Full Name</label>
+        <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+        >
+
+        <label for="phone">Phone / WhatsApp Number</label>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="e.g. 0712345678"
+            autocomplete="tel"
+            required
+        >
+
+        <label for="county">County</label>
+        <select id="county" required>
+            <option value="">Select your county</option>
+            <option value="Baringo">Baringo</option>
+            <option value="Bomet">Bomet</option>
+            <option value="Bungoma">Bungoma</option>
+            <option value="Busia">Busia</option>
+            <option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option>
+            <option value="Embu">Embu</option>
+            <option value="Garissa">Garissa</option>
+            <option value="Homa Bay">Homa Bay</option>
+            <option value="Isiolo">Isiolo</option>
+            <option value="Kajiado">Kajiado</option>
+            <option value="Kakamega">Kakamega</option>
+            <option value="Kericho">Kericho</option>
+            <option value="Kiambu">Kiambu</option>
+            <option value="Kilifi">Kilifi</option>
+            <option value="Kirinyaga">Kirinyaga</option>
+            <option value="Kisii">Kisii</option>
+            <option value="Kisumu">Kisumu</option>
+            <option value="Kitui">Kitui</option>
+            <option value="Kwale">Kwale</option>
+            <option value="Laikipia">Laikipia</option>
+            <option value="Lamu">Lamu</option>
+            <option value="Machakos">Machakos</option>
+            <option value="Makueni">Makueni</option>
+            <option value="Mandera">Mandera</option>
+            <option value="Marsabit">Marsabit</option>
+            <option value="Meru">Meru</option>
+            <option value="Migori">Migori</option>
+            <option value="Mombasa">Mombasa</option>
+            <option value="Murang'a">Murang'a</option>
+            <option value="Nairobi">Nairobi</option>
+            <option value="Nakuru">Nakuru</option>
+            <option value="Nandi">Nandi</option>
+            <option value="Narok">Narok</option>
+            <option value="Nyamira">Nyamira</option>
+            <option value="Nyandarua">Nyandarua</option>
+            <option value="Nyeri">Nyeri</option>
+            <option value="Samburu">Samburu</option>
+            <option value="Siaya">Siaya</option>
+            <option value="Taita-Taveta">Taita-Taveta</option>
+            <option value="Tana River">Tana River</option>
+            <option value="Tharaka-Nithi">Tharaka-Nithi</option>
+            <option value="Trans Nzoia">Trans Nzoia</option>
+            <option value="Turkana">Turkana</option>
+            <option value="Uasin Gishu">Uasin Gishu</option>
+            <option value="Vihiga">Vihiga</option>
+            <option value="Wajir">Wajir</option>
+            <option value="West Pokot">West Pokot</option>
+        </select>
+
+        <label for="subCounty">Sub-County</label>
+        <input
+            type="text"
+            id="subCounty"
+            placeholder="Enter your sub-county"
+            required
+        >
+
+        <label for="village">Village / Location</label>
+        <input
+            type="text"
+            id="village"
+            placeholder="Enter your village or location"
+            required
+        >
+
+        <label for="farmingType">Main Farming Type</label>
+        <select id="farmingType" required>
+            <option value="">Select farming type</option>
+            <option value="Crop Farming">Crop Farming</option>
+            <option value="Livestock Farming">Livestock Farming</option>
+            <option value="Mixed Farming">Mixed Farming</option>
+            <option value="Poultry Farming">Poultry Farming</option>
+            <option value="Horticulture">Horticulture</option>
+            <option value="Aquaculture">Aquaculture</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="password">Create Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="At least 8 characters"
+            autocomplete="new-password"
+            minlength="8"
+            required
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Enter your password again"
+            autocomplete="new-password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" id="registerButton">
+            Create Farmer Account
+        </button>
+
+    </form>
+
+    <p id="registerMessage" role="status" aria-live="polite"></p>
+
+    <div class="links">
+        Already registered?
+        <a href="farmer-login.html">Sign in</a>
+        <br>
+        <a href="index.html">Back to FarmSphere Website</a>
+    </div>
+
+</main>
+
+<script>
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+    const registerMessage = document.getElementById("registerMessage");
+
+    function showMessage(message, color = "#174d35") {
+        registerMessage.style.color = color;
+        registerMessage.textContent = message;
+    }
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const phone = document.getElementById("phone").value.trim();
+        const county = document.getElementById("county").value;
+        const subCounty = document.getElementById("subCounty").value.trim();
+        const village = document.getElementById("village").value.trim();
+        const farmingType = document.getElementById("farmingType").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            showMessage("Your passwords do not match.", "#c0392b");
+            return;
+        }
+
+        if (password.length < 8) {
+            showMessage("Password must contain at least 8 characters.", "#c0392b");
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Creating Account...";
+        showMessage("Please wait while we create your account.");
+
+        try {
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        account_type: "farmer",
+                        full_name: fullName,
+                        phone: phone,
+                        county: county,
+                        sub_county: subCounty,
+                        village: village,
+                        farming_type: farmingType
+                    }
+                }
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                "Your registration was submitted successfully. " +
+                "Please check your email and click the verification link " +
+                "before signing in. If you do not see the email, check your spam folder."
+            );
+
+            registerForm.reset();
+
+        } catch (error) {
+            showMessage(
+                error.message || "Registration failed. Please try again.",
+                "#c0392b"
+            );
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Create Farmer Account";
+        }
+    });
+</script>
+
+</body>
+</html>
